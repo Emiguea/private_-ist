@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="个人作品集 - 前端开发工程师">
+    <meta name="keywords" content="前端开发, 个人作品集, Web开发, JavaScript">
+    <title>张明 | 前端开发工程师</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-loader">
+        <div class="loader"></div>
+    </div>
+
+    <div class="route-transition-overlay" id="route-overlay"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-text">ZM</span>
+                <span class="logo-name">张明</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link active">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">关于我</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#skills" class="nav-link">技能</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#projects" class="nav-link">项目</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#blog" class="nav-link">博客</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">联系</a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="theme-selector">
+                    <button class="theme-toggle" aria-label="切换主题">
+                        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                    <div class="theme-menu">
+                        <div class="theme-menu-header">主题选择</div>
+                        <div class="theme-options">
+                            <button class="theme-option" data-theme-mode="dark" data-season="default">
+                                <span class="theme-preview" style="--preview-bg: #0f172a; --preview-accent: #14b8a6;"></span>
+                                <span class="theme-name">深色默认</span>
+                            </button>
+                            <button class="theme-option" data-theme-mode="light" data-season="default">
+                                <span class="theme-preview" style="--preview-bg: #ffffff; --preview-accent: #14b8a6;"></span>
+                                <span class="theme-name">浅色默认</span>
+                            </button>
+                            <div class="theme-divider"></div>
+                            <div class="theme-season-header">季节性主题</div>
+                            <button class="theme-option" data-theme-mode="dark" data-season="spring">
+                                <span class="theme-preview" style="--preview-bg: #1a1018; --preview-accent: #f472b6;"></span>
+                                <span class="theme-name">🌸 春季</span>
+                            </button>
+                            <button class="theme-option" data-theme-mode="dark" data-season="summer">
+                                <span class="theme-preview" style="--preview-bg: #1a1410; --preview-accent: #f97316;"></span>
+                                <span class="theme-name">☀️ 夏季</span>
+                            </button>
+                            <button class="theme-option" data-theme-mode="dark" data-season="autumn">
+                                <span class="theme-preview" style="--preview-bg: #1c1917; --preview-accent: #ea580c;"></span>
+                                <span class="theme-name">🍂 秋季</span>
+                            </button>
+                            <button class="theme-option" data-theme-mode="dark" data-season="winter">
+                                <span class="theme-preview" style="--preview-bg: #0c1222; --preview-accent: #38bdf8;"></span>
+                                <span class="theme-name">❄️ 冬季</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" aria-label="打开菜单">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero section">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <span class="hero-greeting">你好，我是</span>
+                        <h1 class="hero-title">张明</h1>
+                        <div class="hero-subtitle">
+                            <span class="typewriter-text"></span>
+                            <span class="cursor"></span>
+                        </div>
+                        <p class="hero-description">
+                            一名热爱技术的前端开发工程师，专注于创建优雅、高性能的Web应用程序。
+                            我相信代码不仅是工具，更是一种艺术表达。
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#projects" class="btn btn-primary">查看作品</a>
+                            <a href="#contact" class="btn btn-outline">联系我</a>
+                        </div>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="LinkedIn">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                            </a>
+                            <a href="mailto:zhangming@example.com" class="social-link" aria-label="Email">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="avatar-container">
+                            <div class="avatar-ring"></div>
+                            <div class="avatar-ring avatar-ring-2"></div>
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20headshot%20portrait%20of%20a%20young%20asian%20male%20software%20developer%20with%20friendly%20smile%2C%20modern%20clean%20style%2C%20dark%20background%20with%20subtle%20blue%20lighting&image_size=square_hd" alt="张明" class="avatar">
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-indicator">
+                    <span>向下滚动</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M19 12l-7 7-7-7"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">关于我</span>
+                    <h2 class="section-title">认识一下我</h2>
+                    <div class="section-divider"></div>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-image">
+                        <div class="about-image-container">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=creative%20workspace%20with%20laptop%20code%20editor%2C%20coffee%20cup%2C%20notebook%20and%20pen%2C%20modern%20minimalist%20style%2C%20warm%20lighting&image_size=square_hd" alt="工作场景" class="about-img">
+                        </div>
+                    </div>
+                    
+                    <div class="about-text">
+                        <h3>一位充满激情的前端开发者</h3>
+                        <p>
+                            我是张明，一名拥有3年经验的前端开发工程师。我热爱将创意转化为现实，
+                            通过代码创造出美观且功能强大的Web体验。我的技术之旅始于大学时期对
+                            网页开发的好奇心，如今已发展成为我的职业追求。
+                        </p>
+                        <p>
+                            我专注于前端技术栈，包括HTML5、CSS3、JavaScript（ES6+）。
+                            我相信好的代码不仅要能运行，更要优雅、可维护。在我的职业生涯中，
+                            我参与过各种规模的项目，从简单的单页网站到复杂的企业级应用。
+                        </p>
+                        
+                        <div class="about-stats">
+                            <div class="stat-item">
+                                <span class="stat-number" data-target="3">0</span>
+                                <span class="stat-label">年工作经验</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" data-target="30">0</span>
+                                <span class="stat-label">完成项目</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" data-target="20">0</span>
+                                <span class="stat-label">满意客户</span>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="btn btn-primary" id="download-resume">下载简历</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="skills section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">我的技能</span>
+                    <h2 class="section-title">专业技能栈</h2>
+                    <div class="section-divider"></div>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3 class="category-title">前端开发</h3>
+                        <div class="skill-tags">
+                            <div class="skill-tag">
+                                <span class="skill-tag-name">HTML5</span>
+                                <span class="skill-tag-desc">语义化标签、Canvas、Web存储</span>
+                            </div>
+                            <div class="skill-tag">
+                                <span class="skill-tag-name">CSS3</span>
+                                <span class="skill-tag-desc">Flexbox、Grid、动画、响应式布局</span>
+                            </div>
+                            <div class="skill-tag">
+                                <span class="skill-tag-name">JavaScript</span>
+                                <span class="skill-tag-desc">ES6+、DOM操作、事件处理、异步编程</span>
+                            </div>
+                            <div class="skill-tag">
+                                <span class="skill-tag-name">性能优化</span>
+                                <span class="skill-tag-desc">代码分割、懒加载、缓存策略</span>
+                            </div>
+                            <div class="skill-tag">
+                                <span class="skill-tag-name">可访问性</span>
+                                <span class="skill-tag-desc">ARIA属性、键盘导航、屏幕阅读器支持</span>
+                            </div>
+                            <div class="skill-tag">
+                                <span class="skill-tag-name">调试工具</span>
+                                <span class="skill-tag-desc">Chrome DevTools、性能分析、网络监控</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3 class="category-title">工具 & 其他</h3>
+                        <div class="skill-icons">
+                            <div class="skill-icon-item">
+                                <div class="skill-icon-container">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/>
+                                    </svg>
+                                </div>
+                                <span class="skill-icon-name">Git</span>
+                            </div>
+                            
+                            <div class="skill-icon-item">
+                                <div class="skill-icon-container">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M11.572 0c-.176 0-.31.001-.358.007a19.76 19.76 0 0 1-.364.033C7.443.346 4.25 2.185 2.228 5.012a11.875 11.875 0 0 0-2.119 5.243c-.096.659-.108.854-.108 1.747s.012 1.089.108 1.748c.652 4.506 3.86 8.292 8.209 9.695.779.25 1.6.422 2.534.525.363.04 1.935.04 2.299 0 1.611-.178 2.977-.577 4.323-1.264.207-.106.247-.134.219-.158-.02-.013-.9-1.193-1.955-2.62l-1.919-2.592-2.404-3.558a338.739 338.739 0 0 0-2.422-3.556c-.009-.002-.018 1.579-.023 3.51-.007 3.38-.01 3.515-.052 3.595a.426.426 0 0 1-.206.214c-.075.037-.14.044-.495.044H7.81l-.108-.068a.438.438 0 0 1-.157-.171l-.054-.106.006-4.703.007-4.705.072-.092a.645.645 0 0 1.174-.143c.096-.047.134-.051.54-.051.478 0 .558.018.682.154.035.038 1.337 1.999 2.895 4.361a10760.433 10760.433 0 0 0 4.735 7.17l1.9 2.879.096-.063a12.317 12.317 0 0 0 2.466-2.163 11.944 11.944 0 0 0 2.824-6.134c.096-.66.108-.854.108-1.748 0-.893-.012-1.088-.108-1.747-.652-4.506-3.859-8.292-8.208-9.695a12.597 12.597 0 0 0-2.499-.523A33.119 33.119 0 0 0 11.573 0zm4.069 7.217c.347 0 .408.005.486.047a.473.473 0 0 1.237.277c.018.06.023 1.365.018 4.304l-.006 4.218-.744-1.14-.746-1.14v-3.066c0-1.982.01-3.097.023-3.15a.478.478 0 0 1.233-.296c.096-.05.13-.054.5-.054z"/>
+                                    </svg>
+                                </div>
+                                <span class="skill-icon-name">VS Code</span>
+                            </div>
+                            
+                            <div class="skill-icon-item">
+                                <div class="skill-icon-container">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 0 0-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .79-.025 1.35-.102V9.142zM21.314 6.06v9.098c0 3.134-.229 4.638-.917 5.937-.637 1.249-1.478 2.039-3.211 2.905l-3.644-1.733c1.733-.815 2.574-1.53 3.109-2.625.56-1.121.739-2.421.739-5.835V6.059h3.924zM17.39.021h3.924v4.026H17.39z"/>
+                                    </svg>
+                                </div>
+                                <span class="skill-icon-name">Webpack</span>
+                            </div>
+                            
+                            <div class="skill-icon-item">
+                                <div class="skill-icon-container">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/>
+                                    </svg>
+                                </div>
+                                <span class="skill-icon-name">GitHub</span>
+                            </div>
+                            
+                            <div class="skill-icon-item">
+                                <div class="skill-icon-container">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 0 0-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .79-.025 1.35-.102V9.142zM21.314 6.06v9.098c0 3.134-.229 4.638-.917 5.937-.637 1.249-1.478 2.039-3.211 2.905l-3.644-1.733c1.733-.815 2.574-1.53 3.109-2.625.56-1.121.739-2.421.739-5.835V6.059h3.924zM17.39.021h3.924v4.026H17.39z"/>
+                                    </svg>
+                                </div>
+                                <span class="skill-icon-name">Figma</span>
+                            </div>
+                            
+                            <div class="skill-icon-item">
+                                <div class="skill-icon-container">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565z"/>
+                                    </svg>
+                                </div>
+                                <span class="skill-icon-name">Photoshop</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">我的作品</span>
+                    <h2 class="section-title">精选项目</h2>
+                    <div class="section-divider"></div>
+                </div>
+                
+                <div class="project-filters">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="web">网站</button>
+                    <button class="filter-btn" data-filter="app">应用</button>
+                    <button class="filter-btn" data-filter="design">设计</button>
+                </div>
+                
+                <div class="projects-grid" id="projects-grid">
+                    <div class="project-card" data-category="web">
+                        <div class="project-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20e-commerce%20website%20dashboard%20with%20product%20listings%2C%20shopping%20cart%2C%20clean%20UI%20design%2C%20blue%20color%20scheme&image_size=landscape_16_9" alt="电商平台" class="project-img">
+                            <div class="project-overlay">
+                                <div class="project-actions">
+                                    <button class="project-btn view-project" data-project="1">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                    <a href="#" class="project-btn" aria-label="访问项目">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="18" cy="5" r="3"/>
+                                            <circle cx="6" cy="12" r="3"/>
+                                            <circle cx="18" cy="19" r="3"/>
+                                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">智能电商平台</h3>
+                            <p class="project-description">一个功能完善的B2C电商平台，支持商品浏览、购物车、订单管理等核心功能。</p>
+                            <div class="project-tags">
+                                <span class="tag">HTML5</span>
+                                <span class="tag">CSS3</span>
+                                <span class="tag">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-category="app">
+                        <div class="project-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=task%20management%20application%20interface%20with%20kanban%20board%2C%20task%20lists%2C%20calendar%20view%2C%20modern%20dark%20theme&image_size=landscape_16_9" alt="任务管理应用" class="project-img">
+                            <div class="project-overlay">
+                                <div class="project-actions">
+                                    <button class="project-btn view-project" data-project="2">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                    <a href="#" class="project-btn" aria-label="访问项目">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="18" cy="5" r="3"/>
+                                            <circle cx="6" cy="12" r="3"/>
+                                            <circle cx="18" cy="19" r="3"/>
+                                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">任务管理应用</h3>
+                            <p class="project-description">基于Web的任务管理工具，支持看板视图、日历视图，帮助团队高效协作。</p>
+                            <div class="project-tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">LocalStorage</span>
+                                <span class="tag">Drag & Drop</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-category="design">
+                        <div class="project-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20mobile%20app%20UI%20design%20showcase%2C%20multiple%20screen%20mockups%2C%20gradient%20colors%2C%20clean%20minimal%20style&image_size=landscape_16_9" alt="移动端UI设计" class="project-img">
+                            <div class="project-overlay">
+                                <div class="project-actions">
+                                    <button class="project-btn view-project" data-project="3">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                    <a href="#" class="project-btn" aria-label="访问项目">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="18" cy="5" r="3"/>
+                                            <circle cx="6" cy="12" r="3"/>
+                                            <circle cx="18" cy="19" r="3"/>
+                                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">移动端UI设计</h3>
+                            <p class="project-description">为社交应用设计的完整移动端UI套件，包含登录、首页、消息、个人中心等页面。</p>
+                            <div class="project-tags">
+                                <span class="tag">Figma</span>
+                                <span class="tag">UI/UX</span>
+                                <span class="tag">移动端</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-category="web">
+                        <div class="project-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=interactive%20data%20visualization%20dashboard%20with%20charts%2C%20graphs%2C%20maps%2C%20real-time%20analytics%20display&image_size=landscape_16_9" alt="数据可视化平台" class="project-img">
+                            <div class="project-overlay">
+                                <div class="project-actions">
+                                    <button class="project-btn view-project" data-project="4">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                    <a href="#" class="project-btn" aria-label="访问项目">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="18" cy="5" r="3"/>
+                                            <circle cx="6" cy="12" r="3"/>
+                                            <circle cx="18" cy="19" r="3"/>
+                                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">数据可视化平台</h3>
+                            <p class="project-description">企业级数据可视化解决方案，支持多种图表类型、实时数据更新和自定义仪表盘。</p>
+                            <div class="project-tags">
+                                <span class="tag">Canvas</span>
+                                <span class="tag">SVG</span>
+                                <span class="tag">数据可视化</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-category="app">
+                        <div class="project-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=real-time%20chat%20messaging%20application%20interface%2C%20message%20bubbles%2C%20online%20status%2C%20typing%20indicator%2C%20modern%20design&image_size=landscape_16_9" alt="即时聊天应用" class="project-img">
+                            <div class="project-overlay">
+                                <div class="project-actions">
+                                    <button class="project-btn view-project" data-project="5">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                    <a href="#" class="project-btn" aria-label="访问项目">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="18" cy="5" r="3"/>
+                                            <circle cx="6" cy="12" r="3"/>
+                                            <circle cx="18" cy="19" r="3"/>
+                                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">即时聊天应用</h3>
+                            <p class="project-description">支持实时消息、表情包、文件传输的即时通讯应用，提供流畅的聊天体验。</p>
+                            <div class="project-tags">
+                                <span class="tag">WebSocket</span>
+                                <span class="tag">实时通信</span>
+                                <span class="tag">文件上传</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-category="design">
+                        <div class="project-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=corporate%20brand%20identity%20design%2C%20logo%20variations%2C%20business%20cards%2C%20letterheads%2C%20professional%20presentation&image_size=landscape_16_9" alt="品牌设计" class="project-img">
+                            <div class="project-overlay">
+                                <div class="project-actions">
+                                    <button class="project-btn view-project" data-project="6">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                    <a href="#" class="project-btn" aria-label="访问项目">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="18" cy="5" r="3"/>
+                                            <circle cx="6" cy="12" r="3"/>
+                                            <circle cx="18" cy="19" r="3"/>
+                                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">品牌VI设计</h3>
+                            <p class="project-description">为科技创业公司设计的完整品牌视觉识别系统，包含Logo、配色方案、字体规范等。</p>
+                            <div class="project-tags">
+                                <span class="tag">品牌设计</span>
+                                <span class="tag">VI系统</span>
+                                <span class="tag">Logo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog" class="blog section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">我的博客</span>
+                    <h2 class="section-title">技术文章</h2>
+                    <div class="section-divider"></div>
+                </div>
+                
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=CSS%20Flexbox%20and%20Grid%20layout%20visual%20guide%2C%20boxes%20and%20arrows%20showing%20alignment%2C%20tech%20blog%20header%20image&image_size=landscape_16_9" alt="CSS Flexbox与Grid" class="blog-img">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span class="blog-date">2024年3月15日</span>
+                                <span class="blog-category">CSS</span>
+                            </div>
+                            <h3 class="blog-title">深入理解CSS Flexbox与Grid布局</h3>
+                            <p class="blog-excerpt">
+                                本文将深入探讨CSS中两种最强大的布局方式：Flexbox和Grid。通过实际案例分析它们的区别、适用场景以及最佳实践...
+                            </p>
+                            <a href="#" class="blog-read-more">阅读更多 →</a>
+                        </div>
+                    </article>
+                    
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=JavaScript%20ES6%20features%20illustration%2C%20code%20snippets%2C%20modern%20programming%20concepts%2C%20tech%20tutorial%20header&image_size=landscape_16_9" alt="JavaScript ES6+" class="blog-img">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span class="blog-date">2024年2月28日</span>
+                                <span class="blog-category">JavaScript</span>
+                            </div>
+                            <h3 class="blog-title">JavaScript ES6+ 新特性完全指南</h3>
+                            <p class="blog-excerpt">
+                                从箭头函数到解构赋值，从Promise到async/await，让我们一起探索ES6及后续版本带来的JavaScript革命性变化...
+                            </p>
+                            <a href="#" class="blog-read-more">阅读更多 →</a>
+                        </div>
+                    </article>
+                    
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=responsive%20web%20design%20showing%20multiple%20device%20sizes%2C%20mobile%20tablet%20desktop%20layouts%2C%20web%20development%20concept&image_size=landscape_16_9" alt="响应式设计" class="blog-img">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span class="blog-date">2024年2月10日</span>
+                                <span class="blog-category">响应式</span>
+                            </div>
+                            <h3 class="blog-title">现代响应式设计最佳实践</h3>
+                            <p class="blog-excerpt">
+                                在移动优先的时代，响应式设计已成为标配。本文将分享一些经过验证的响应式设计技巧和模式，帮助你构建完美适配各种设备的网站...
+                            </p>
+                            <a href="#" class="blog-read-more">阅读更多 →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">联系我</span>
+                    <h2 class="section-title">保持联系</h2>
+                    <div class="section-divider"></div>
+                </div>
+                
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>让我们一起创造精彩</h3>
+                        <p>
+                            如果你有项目合作需求、技术咨询或者只是想打个招呼，
+                            都欢迎随时联系我。我会尽快回复你的消息。
+                        </p>
+                        
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                        <polyline points="22,6 12,13 2,6"/>
+                                    </svg>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>电子邮件</h4>
+                                    <a href="mailto:zhangming@example.com">zhangming@example.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                    </svg>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>电话</h4>
+                                    <a href="tel:+8613800138000">+86 138 0013 8000</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>地址</h4>
+                                    <span>中国 · 北京市</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-social">
+                            <h4>关注我</h4>
+                            <div class="social-links">
+                                <a href="#" class="social-link" aria-label="GitHub">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                </a>
+                                <a href="#" class="social-link" aria-label="LinkedIn">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                    </svg>
+                                </a>
+                                <a href="#" class="social-link" aria-label="微信">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.349-8.596-6.349zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.02-.406-.032zM13.93 12.96c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-container">
+                        <form class="contact-form" id="contact-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">姓名</label>
+                                    <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">邮箱</label>
+                                    <input type="email" id="email" name="email" placeholder="请输入您的邮箱" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">主题</label>
+                                <input type="text" id="subject" name="subject" placeholder="请输入消息主题" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">消息内容</label>
+                                <textarea id="message" name="message" placeholder="请输入您的消息..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <span>发送消息</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"/>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <span class="logo-text">ZM</span>
+                        <span class="logo-name">张明</span>
+                    </a>
+                    <p class="footer-description">
+                        热爱技术，追求卓越。专注于创建优雅、高性能的Web应用程序。
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>快速链接</h4>
+                        <ul>
+                            <li><a href="#home">首页</a></li>
+                            <li><a href="#about">关于我</a></li>
+                            <li><a href="#projects">项目作品</a></li>
+                            <li><a href="#contact">联系我</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>服务内容</h4>
+                        <ul>
+                            <li><a href="#">网站开发</a></li>
+                            <li><a href="#">前端架构</a></li>
+                            <li><a href="#">UI/UX设计</a></li>
+                            <li><a href="#">技术咨询</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>联系方式</h4>
+                        <ul>
+                            <li><a href="mailto:zhangming@example.com">zhangming@example.com</a></li>
+                            <li><a href="tel:+8613800138000">+86 138 0013 8000</a></li>
+                            <li><span>中国 · 北京市</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">
+                    &copy; 2024 张明. All rights reserved.
+                </p>
+                <div class="footer-social">
+                    <a href="#" class="social-link" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="project-modal" id="project-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close" aria-label="关闭">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="modal-body" id="modal-body">
+            </div>
+        </div>
+    </div>
+
+    <button class="back-to-top" aria-label="返回顶部">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
