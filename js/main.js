@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     initScrollSpy();
     initScrollAnimations();
+    initScrollAnimationsEnhanced();
+    initRouteTransitions();
     initProjectFilters();
     initProjectModal();
     initContactForm();
@@ -134,21 +136,230 @@ function initNavigation() {
 }
 
 function initThemeToggle() {
-    const themeToggle = document.querySelector('.theme-toggle');
     const html = document.documentElement;
+    const themeToggle = document.querySelector('.theme-toggle');
+    const themeMenu = document.querySelector('.theme-menu');
+    const themeOptions = document.querySelectorAll('.theme-option');
     
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-        html.classList.add('light-theme');
+    let currentThemeMode = localStorage.getItem('themeMode') || 'dark';
+    let currentSeason = localStorage.getItem('season') || 'default';
+    
+    applyTheme(currentThemeMode, currentSeason);
+    updateActiveThemeOption();
+    
+    if (themeToggle && themeMenu) {
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeMenu.classList.toggle('show');
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (!themeMenu.contains(e.target) && !themeToggle.contains(e.target)) {
+                themeMenu.classList.remove('show');
+            }
+        });
     }
     
-    themeToggle.addEventListener('click', () => {
-        html.classList.toggle('light-theme');
-        
-        const isLight = html.classList.contains('light-theme');
-        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    themeOptions.forEach(option => {
+        option.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const mode = option.getAttribute('data-theme-mode');
+            const season = option.getAttribute('data-season');
+            
+            applyTheme(mode, season);
+            currentThemeMode = mode;
+            currentSeason = season;
+            
+            localStorage.setItem('themeMode', mode);
+            localStorage.setItem('season', season);
+            
+            updateActiveThemeOption();
+            
+            if (themeMenu) {
+                themeMenu.classList.remove('show');
+            }
+        });
     });
+    
+    function applyTheme(mode, season) {
+        html.classList.remove('light-theme');
+        html.removeAttribute('data-season');
+        
+        if (mode === 'light') {
+            html.classList.add('light-theme');
+        }
+        
+        if (season !== 'default') {
+            html.setAttribute('data-season', season);
+        }
+    }
+    
+    function updateActiveThemeOption() {
+        themeOptions.forEach(option => {
+            const mode = option.getAttribute('data-theme-mode');
+            const season = option.getAttribute('data-season');
+            
+            if (mode === currentThemeMode && season === currentSeason) {
+                option.classList.add('active');
+            } else {
+                option.classList.remove('active');
+            }
+        });
+    }
 }
+
+let currentSection = 'home';
+let isTransitioning = false;
+
+function initRouteTransitions() {
+    const navLinks = document.querySelectorAll('.nav-link');
+    const routeOverlay = document.getElementById('route-overlay');
+    const sections = document.querySelectorAll('section.section');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href').substring(1);
+            
+            if (targetId === currentSection || isTransitioning) return;
+            
+            navigateToSection(targetId, link);
+        });
+    });
+    
+    function navigateToSection(targetId, navLink) {
+        isTransitioning = true;
+        const targetSection = document.getElementById(targetId);
+        
+        if (!targetSection) {
+            isTransitioning = false;
+            return;
+        }
+        
+        if (routeOverlay) {
+            routeOverlay.classList.add('active');
+        }
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+        });
+        if (navLink) {
+            navLink.classList.add('active');
+        }
+        
+        const previousSection = document.getElementById(currentSection);
+        if (previousSection) {
+            previousSection.classList.add('page-fade-out');
+        }
+        
+        setTimeout(() => {
+            const navbarHeight = document.querySelector('.navbar').offsetHeight;
+            const targetPosition = targetSection.offsetTop - navbarHeight;
+            
+            window.scrollTo({
+                top: targetPosition,
+                behavior: 'auto'
+            });
+            
+            const currentIndex = getSectionIndex(currentSection);
+            const targetIndex = getSectionIndex(targetId);
+            const animationClass = targetIndex > currentIndex ? 'page-slide-right' : 'page-slide-left';
+            
+            if (previousSection) {
+                previousSection.classList.remove('page-fade-out');
+            }
+            
+            targetSection.classList.add(animationClass);
+            currentSection = targetId;
+            
+            setTimeout(() => {
+                targetSection.classList.remove(animationClass);
+                isTransitioning = false;
+                
+                if (routeOverlay) {
+                    routeOverlay.classList.remove('active');
+                }
+            }, 500);
+        }, 300);
+    }
+    
+    function getSectionIndex(sectionId) {
+        const sectionOrder = ['home', 'about', 'skills', 'projects', 'blog', 'contact'];
+        return sectionOrder.indexOf(sectionId);
+    }
+}
+
+function initScrollAnimationsEnhanced() {
+    const sections = document.querySelectorAll('section.section');
+    const animatedElements = document.querySelectorAll('.skill-card, .project-card, .blog-card, .stat-item, .about-image');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const element = entry.target;
+                
+                if (element.classList.contains('section')) {
+                    element.classList.add('section-enter');
+                } else {
+                    animateElementWithDelay(element);
+                }
+                
+                observer.unobserve(element);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+    
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+    
+    animatedElements.forEach(element => {
+        observer.observe(element);
+    });
+    
+    function animateElementWithDelay(element) {
+        const parent = element.closest('.skills-grid, .projects-grid, .blog-grid, .stats-grid');
+        if (parent) {
+            const siblings = Array.from(parent.children);
+            const index = siblings.indexOf(element);
+            const delay = index * 100;
+            
+            setTimeout(() => {
+                element.style.animation = `fadeInUp 0.6s ease forwards`;
+                element.style.opacity = '0';
+            }, delay);
+        } else {
+            element.style.animation = `fadeInUp 0.6s ease forwards`;
+            element.style.opacity = '0';
+        }
+    }
+}
+
+const additionalStyles = document.createElement('style');
+additionalStyles.textContent = `
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .skill-card,
+    .project-card,
+    .blog-card,
+    .stat-item,
+    .about-image {
+        opacity: 0;
+    }
+`;
+document.head.appendChild(additionalStyles);
 
 function initMobileMenu() {
     const mobileMenuBtn = document.querySelector('.mobile-menu-btn');

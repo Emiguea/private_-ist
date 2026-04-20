@@ -16,6 +16,8 @@
         <div class="loader"></div>
     </div>
 
+    <div class="route-transition-overlay" id="route-overlay"></div>
+
     <nav class="navbar">
         <div class="nav-container">
             <a href="#home" class="logo">
@@ -45,22 +47,55 @@
             </ul>
 
             <div class="nav-actions">
-                <button class="theme-toggle" aria-label="切换主题">
-                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                </button>
+                <div class="theme-selector">
+                    <button class="theme-toggle" aria-label="切换主题">
+                        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                    <div class="theme-menu">
+                        <div class="theme-menu-header">主题选择</div>
+                        <div class="theme-options">
+                            <button class="theme-option" data-theme-mode="dark" data-season="default">
+                                <span class="theme-preview" style="--preview-bg: #0f172a; --preview-accent: #14b8a6;"></span>
+                                <span class="theme-name">深色默认</span>
+                            </button>
+                            <button class="theme-option" data-theme-mode="light" data-season="default">
+                                <span class="theme-preview" style="--preview-bg: #ffffff; --preview-accent: #14b8a6;"></span>
+                                <span class="theme-name">浅色默认</span>
+                            </button>
+                            <div class="theme-divider"></div>
+                            <div class="theme-season-header">季节性主题</div>
+                            <button class="theme-option" data-theme-mode="dark" data-season="spring">
+                                <span class="theme-preview" style="--preview-bg: #0f172a; --preview-accent: #f472b6;"></span>
+                                <span class="theme-name">🌸 春季</span>
+                            </button>
+                            <button class="theme-option" data-theme-mode="dark" data-season="summer">
+                                <span class="theme-preview" style="--preview-bg: #0f172a; --preview-accent: #f97316;"></span>
+                                <span class="theme-name">☀️ 夏季</span>
+                            </button>
+                            <button class="theme-option" data-theme-mode="dark" data-season="autumn">
+                                <span class="theme-preview" style="--preview-bg: #1c1917; --preview-accent: #ea580c;"></span>
+                                <span class="theme-name">🍂 秋季</span>
+                            </button>
+                            <button class="theme-option" data-theme-mode="dark" data-season="winter">
+                                <span class="theme-preview" style="--preview-bg: #0c1222; --preview-accent: #38bdf8;"></span>
+                                <span class="theme-name">❄️ 冬季</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
                 <button class="mobile-menu-btn" aria-label="打开菜单">
                     <span class="hamburger"></span>
                 </button>
